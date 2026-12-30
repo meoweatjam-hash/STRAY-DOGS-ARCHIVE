@@ -1,0 +1,1613 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>STRAY DOGS DATABASE</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&family=Orbitron:wght@400;600;700&display=swap');
+
+:root {
+    --bg:#080711;
+    --panel:#121020;
+    --card:#19152b;
+    --purple:#a855f7;
+    --light:#d4adff;
+    --blue:#38bdf8;
+    --text:#f5f0ff;
+    --muted:#938aa8;
+    --border:rgba(168,85,247,.25);
+}
+
+* {
+    box-sizing:border-box;
+    margin:0;
+    padding:0;
+}
+
+body {
+    background:var(--bg);
+    color:var(--text);
+    font-family:'Cairo',sans-serif;
+    min-height:100vh;
+    overflow-x:hidden;
+}
+
+body::before {
+    content:"";
+    position:fixed;
+    inset:0;
+    background-image:
+    linear-gradient(rgba(168,85,247,.035) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(168,85,247,.035) 1px,transparent 1px);
+    background-size:40px 40px;
+    pointer-events:none;
+    z-index:-1;
+}
+
+/* LOADING */
+
+#loader {
+    position:fixed;
+    inset:0;
+    background:#080711;
+    z-index:9999;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    flex-direction:column;
+    transition:.6s;
+}
+
+#loader h1 {
+    color:var(--light);
+    font-family:Orbitron,sans-serif;
+    letter-spacing:4px;
+    text-shadow:0 0 20px var(--purple);
+}
+
+#loader p {
+    color:var(--blue);
+    margin-top:15px;
+    font-size:12px;
+    letter-spacing:3px;
+}
+
+/* SIDEBAR */
+
+.sidebar {
+    position:fixed;
+    right:0;
+    top:0;
+    height:100vh;
+    width:245px;
+    background:rgba(15,12,27,.97);
+    border-left:1px solid var(--border);
+    padding:25px 18px;
+    z-index:100;
+    display:flex;
+    flex-direction:column;
+}
+
+.logo {
+    display:flex;
+    align-items:center;
+    gap:12px;
+    margin-bottom:45px;
+}
+
+.logo-icon {
+    width:45px;
+    height:45px;
+    border-radius:10px;
+    background:linear-gradient(135deg,#9333ea,#312e81);
+    display:grid;
+    place-items:center;
+    font-family:Orbitron;
+    font-weight:bold;
+    box-shadow:0 0 18px #9333ea;
+}
+
+.logo h2 {
+    font:700 15px Orbitron;
+    color:var(--light);
+}
+
+.menu-title {
+    color:var(--muted);
+    font:11px Orbitron;
+    letter-spacing:2px;
+    margin:10px 8px 15px;
+}
+
+.sidebar button {
+    background:transparent;
+    color:#c4bad4;
+    border:1px solid transparent;
+    border-radius:8px;
+    padding:13px;
+    text-align:right;
+    font-family:inherit;
+    cursor:pointer;
+    margin-bottom:7px;
+    transition:.3s;
+}
+
+.sidebar button:hover,
+.sidebar button.active {
+    background:rgba(168,85,247,.13);
+    color:white;
+    border-color:var(--border);
+    box-shadow:0 0 15px rgba(168,85,247,.12);
+}
+
+.sidebar-footer {
+    margin-top:auto;
+    font:10px Orbitron;
+    color:var(--muted);
+    text-align:center;
+    line-height:2.5;
+}
+
+.online {
+    color:#4ade80;
+}
+
+/* MAIN */
+
+main {
+    margin-right:245px;
+    padding:25px 35px;
+}
+
+.topbar {
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    background:var(--panel);
+    border:1px solid var(--border);
+    padding:15px 20px;
+    border-radius:10px;
+    margin-bottom:30px;
+    font:11px Orbitron;
+    color:var(--muted);
+    gap:10px;
+}
+
+#clock {
+    color:#4ade80;
+}
+
+/* PAGES */
+
+.page {
+    display:none;
+    animation:appear .4s ease;
+}
+
+.page.active {
+    display:block;
+}
+
+@keyframes appear {
+    from {opacity:0;transform:translateY(12px)}
+    to {opacity:1;transform:translateY(0)}
+}
+
+.page-title {
+    font:700 25px Orbitron;
+    color:var(--light);
+    margin-bottom:10px;
+}
+
+.description {
+    color:var(--muted);
+    margin-bottom:25px;
+    font-size:14px;
+}
+
+/* HOME */
+
+.hero {
+    min-height:390px;
+    border:1px solid var(--border);
+    border-radius:18px;
+    padding:55px 35px;
+    background:
+    radial-gradient(circle at 15% 50%,rgba(56,189,248,.12),transparent 35%),
+    radial-gradient(circle at 85% 30%,rgba(168,85,247,.23),transparent 45%),
+    linear-gradient(135deg,#1b1230,#0b0915);
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    position:relative;
+    overflow:hidden;
+}
+
+.hero::after {
+    content:"BSD";
+    position:absolute;
+    left:15px;
+    top:35px;
+    font:900 110px Orbitron;
+    color:rgba(255,255,255,.035);
+    pointer-events:none;
+}
+
+.hero-label {
+    font:12px Orbitron;
+    color:var(--blue);
+    letter-spacing:3px;
+}
+
+.hero h1 {
+    font:900 clamp(35px,5vw,65px) Orbitron;
+    margin:20px 0;
+    text-shadow:0 0 25px rgba(168,85,247,.5);
+}
+
+.hero p {
+    color:#b8aecb;
+    max-width:500px;
+    line-height:2;
+}
+
+.primary-btn {
+    margin-top:25px;
+    padding:13px 25px;
+    border:1px solid var(--purple);
+    background:linear-gradient(135deg,#9333ea,#6d28d9);
+    color:white;
+    border-radius:8px;
+    font-family:inherit;
+    font-weight:bold;
+    cursor:pointer;
+    width:fit-content;
+    transition:.3s;
+}
+
+.primary-btn:hover {
+    transform:translateY(-4px);
+    box-shadow:0 0 25px var(--purple);
+}
+
+/* STATS */
+
+.stats {
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:15px;
+    margin-top:20px;
+}
+
+.stat {
+    background:var(--panel);
+    border:1px solid var(--border);
+    padding:22px;
+    border-radius:12px;
+    text-align:center;
+}
+
+.stat h2 {
+    font:30px Orbitron;
+    color:var(--light);
+}
+
+.stat p {
+    color:var(--muted);
+    font-size:13px;
+    margin-top:8px;
+}
+
+/* SEARCH */
+
+.search-box {
+    width:100%;
+    max-width:550px;
+    padding:14px 17px;
+    background:var(--panel);
+    border:1px solid var(--border);
+    color:white;
+    border-radius:9px;
+    outline:none;
+    font-family:inherit;
+    margin-bottom:25px;
+}
+
+.search-box:focus {
+    border-color:var(--purple);
+    box-shadow:0 0 12px rgba(168,85,247,.2);
+}
+
+.search-box::placeholder {
+    color:var(--muted);
+}
+
+/* CARDS */
+
+.card-grid {
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(215px,1fr));
+    gap:18px;
+}
+
+.card {
+    background:linear-gradient(145deg,#201932,#100d1d);
+    border:1px solid var(--border);
+    border-radius:13px;
+    padding:20px;
+    position:relative;
+    overflow:hidden;
+    transition:.3s;
+}
+
+.card:hover {
+    transform:translateY(-6px);
+    border-color:var(--light);
+    box-shadow:0 0 23px rgba(168,85,247,.18);
+}
+
+.card-symbol {
+    width:50px;
+    height:50px;
+    border-radius:12px;
+    background:rgba(168,85,247,.13);
+    border:1px solid var(--border);
+    display:grid;
+    place-items:center;
+    font:18px Orbitron;
+    color:var(--light);
+    margin-bottom:15px;
+}
+
+.card h3 {
+    color:var(--light);
+    font-size:18px;
+    margin-bottom:5px;
+}
+
+.card .english {
+    color:var(--blue);
+    font:11px Orbitron;
+    margin-bottom:12px;
+    direction:ltr;
+    text-align:right;
+}
+
+.card p {
+    color:var(--muted);
+    font-size:13px;
+    line-height:1.9;
+}
+
+.card-actions {
+    display:flex;
+    gap:8px;
+    margin-top:17px;
+}
+
+.small-btn {
+    background:rgba(168,85,247,.12);
+    color:white;
+    border:1px solid var(--border);
+    border-radius:7px;
+    padding:8px 12px;
+    font-family:inherit;
+    cursor:pointer;
+    font-size:12px;
+    transition:.3s;
+}
+
+.small-btn:hover {
+    background:var(--purple);
+}
+
+.favorite-btn {
+    width:38px;
+    font-size:17px;
+}
+
+/* DETAILS */
+
+.back-btn {
+    background:var(--panel);
+    color:var(--light);
+    border:1px solid var(--border);
+    padding:10px 20px;
+    border-radius:8px;
+    cursor:pointer;
+    font-family:inherit;
+    margin-bottom:20px;
+}
+
+.detail-box {
+    background:linear-gradient(145deg,#1d1730,#0e0b18);
+    border:1px solid var(--border);
+    border-radius:15px;
+    padding:30px;
+}
+
+.detail-symbol {
+    font:40px Orbitron;
+    color:var(--light);
+    margin-bottom:15px;
+}
+
+.detail-box h1 {
+    color:var(--light);
+    margin-bottom:10px;
+}
+
+.detail-box h2 {
+    font:14px Orbitron;
+    color:var(--blue);
+    margin:25px 0 12px;
+}
+
+.detail-box p {
+    color:#c0b5d0;
+    line-height:2;
+}
+
+.member-list {
+    display:flex;
+    flex-wrap:wrap;
+    gap:10px;
+}
+
+.member-list button {
+    padding:10px 15px;
+    background:var(--panel);
+    color:var(--light);
+    border:1px solid var(--border);
+    border-radius:8px;
+    cursor:pointer;
+    font-family:inherit;
+}
+
+.member-list button:hover {
+    background:var(--purple);
+}
+
+/* PROFILE */
+
+.profile-data {
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
+    gap:12px;
+    margin-top:20px;
+}
+
+.data-item {
+    background:rgba(168,85,247,.08);
+    border:1px solid var(--border);
+    padding:15px;
+    border-radius:9px;
+}
+
+.data-item span {
+    color:var(--blue);
+    font-size:12px;
+    display:block;
+    margin-bottom:6px;
+}
+
+/* FOOTER */
+
+footer {
+    text-align:center;
+    color:var(--muted);
+    padding:30px;
+    font:10px Orbitron;
+    margin-top:40px;
+}
+
+/* EMPTY */
+
+.empty {
+    color:var(--muted);
+    padding:30px;
+    text-align:center;
+    border:1px dashed var(--border);
+    border-radius:10px;
+}
+
+/* MOBILE */
+
+@media(max-width:800px) {
+    .sidebar {
+        position:relative;
+        width:100%;
+        height:auto;
+        padding:15px;
+    }
+
+    .logo {
+        margin-bottom:15px;
+    }
+
+    .menu-title,
+    .sidebar-footer {
+        display:none;
+    }
+
+    .sidebar button {
+        display:inline-block;
+        padding:9px;
+        margin:3px;
+        font-size:12px;
+    }
+
+    main {
+        margin-right:0;
+        padding:15px;
+    }
+
+    .hero {
+        padding:35px 20px;
+        min-height:330px;
+    }
+
+    .stats {
+        grid-template-columns:1fr;
+    }
+
+    .topbar {
+        font-size:9px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div id="loader">
+    <h1>STRAY DOGS</h1>
+    <p>INITIALIZING ARCHIVE...</p>
+</div>
+
+<aside class="sidebar">
+
+    <div class="logo">
+        <div class="logo-icon">SD</div>
+        <h2>DATABASE</h2>
+    </div>
+
+    <p class="menu-title">MAIN ARCHIVE</p>
+
+    <button class="active" onclick="navigate('home',this)">⌂ الرئيسية</button>
+    <button onclick="navigate('organizations',this)">▣ المنظمات</button>
+    <button onclick="navigate('characters',this)">♙ الشخصيات</button>
+    <button onclick="navigate('abilities',this)">✧ القدرات</button>
+    <button onclick="navigate('favorites',this)">♡ المفضلة</button>
+
+    <div class="sidebar-footer">
+        CLASSIFIED DATABASE
+        <p class="online">● SYSTEM ONLINE</p>
+        <p>VERSION 1.0</p>
+    </div>
+
+</aside>
+
+<main>
+
+<header class="topbar">
+    <span>STRAY DOGS / CLASSIFIED ARCHIVE</span>
+    <span id="clock">SYSTEM ONLINE</span>
+</header>
+
+<!-- HOME -->
+
+<section id="home" class="page active">
+
+    <div class="hero">
+
+        <span class="hero-label">WELCOME TO THE ARCHIVE</span>
+
+        <h1>STRAY DOGS<br>DATABASE</h1>
+
+        <p>
+            مرحباً بك في قاعدة بيانات عالم Bungo Stray Dogs.
+            اكتشفي المنظمات والشخصيات والقدرات الخاصة
+            في أرشيف إلكتروني واحد.
+        </p>
+
+        <button class="primary-btn" onclick="navigate('organizations')">
+            ENTER DATABASE ←
+        </button>
+
+    </div>
+
+    <div class="stats">
+
+        <div class="stat">
+            <h2 id="orgCount">0</h2>
+            <p>المنظمات</p>
+        </div>
+
+        <div class="stat">
+            <h2 id="charCount">0</h2>
+            <p>الشخصيات</p>
+        </div>
+
+        <div class="stat">
+            <h2 id="abilityCount">0</h2>
+            <p>القدرات المسجلة</p>
+        </div>
+
+    </div>
+
+    <div style="margin-top:35px">
+        <h2 class="page-title">ABOUT THE ARCHIVE</h2>
+        <p class="description">
+            قاعدة بيانات خاصة بعالم الكلاب الأدبية الضالة.
+            اختاري أحد الأقسام لاستكشاف المعلومات.
+        </p>
+    </div>
+
+</section>
+
+<!-- ORGANIZATIONS -->
+
+<section id="organizations" class="page">
+
+    <h1 class="page-title">ORGANIZATIONS</h1>
+
+    <p class="description">أرشيف المنظمات والجماعات في عالم الأنمي.</p>
+
+    <input class="search-box" id="orgSearch"
+    placeholder="ابحثي عن منظمة..." oninput="renderOrganizations()">
+
+    <div class="card-grid" id="organizationList"></div>
+
+</section>
+
+<!-- CHARACTERS -->
+
+<section id="characters" class="page">
+
+    <h1 class="page-title">CHARACTER DATABASE</h1>
+
+    <p class="description">جميع الشخصيات المسجلة في قاعدة البيانات.</p>
+
+    <input class="search-box" id="charSearch"
+    placeholder="ابحثي بالاسم أو المنظمة أو القدرة..."
+    oninput="renderCharacters()">
+
+    <div class="card-grid" id="characterList"></div>
+
+</section>
+
+<!-- ABILITIES -->
+
+<section id="abilities" class="page">
+
+    <h1 class="page-title">ABILITY ARCHIVE</h1>
+
+    <p class="description">أرشيف القدرات الخاصة وأصحابها.</p>
+
+    <input class="search-box" id="abilitySearch"
+    placeholder="ابحثي عن قدرة..." oninput="renderAbilities()">
+
+    <div class="card-grid" id="abilityList"></div>
+
+</section>
+
+<!-- FAVORITES -->
+
+<section id="favorites" class="page">
+
+    <h1 class="page-title">SAVED FILES</h1>
+
+    <p class="description">الملفات التي أضفتِها إلى المفضلة.</p>
+
+    <div class="card-grid" id="favoriteList"></div>
+
+</section>
+
+<!-- DETAILS -->
+
+<section id="details" class="page">
+
+    <button class="back-btn" onclick="goBack()">← العودة</button>
+
+    <div id="detailContent"></div>
+
+</section>
+
+<footer>
+    STRAY DOGS DATABASE © 2026
+    <br><br>
+    UNOFFICIAL FAN-MADE ARCHIVE
+</footer>
+
+</main>
+
+<script>
+
+/* =================================
+   DATABASE
+================================= */
+
+const organizations = [
+
+{
+id:"ada",
+name:"وكالة التحري المسلح",
+english:"Armed Detective Agency",
+symbol:"ADA",
+description:"منظمة تعمل على حل القضايا التي لا تستطيع الشرطة التعامل معها، وتضم مجموعة من المحققين ذوي القدرات الخاصة.",
+type:"وكالة تحقيق",
+members:["دازاي","أتسوشي","كونيكيدا","رانبو","يوسانو","كينجي","جونيتشيرو","فوكوزاوا","كيوكا"]
+},
+
+{
+id:"mafia",
+name:"مافيا الميناء",
+english:"Port Mafia",
+symbol:"PM",
+description:"منظمة إجرامية قوية تنشط في يوكوهاما، وتملك نفوذاً واسعاً وشبكة من الأعضاء ذوي القدرات الخاصة.",
+type:"منظمة إجرامية",
+members:["موري","تشويا","أكوتاغاوا","هيغوتشي"]
+},
+
+{
+id:"guild",
+name:"النقابة",
+english:"The Guild",
+symbol:"G",
+description:"منظمة أمريكية تمتلك موارد كبيرة، وتضم أعضاء يمتلكون قدرات استثنائية.",
+type:"منظمة دولية",
+members:["فيتزجيرالد","لوسي","ستاينبك"]
+},
+
+{
+id:"hunting",
+name:"كلاب الصيد",
+english:"The Hunting Dogs",
+symbol:"HD",
+description:"وحدة عسكرية خاصة تضم أفراداً يمتلكون قدرات استثنائية وتعمل في مهام أمنية حساسة.",
+type:"وحدة عسكرية",
+members:["فوكوتشي","جونو","تيرو코"]
+},
+
+{
+id:"angels",
+name:"ملائكة الانحطاط",
+english:"Decay of the Angel",
+symbol:"DOA",
+description:"منظمة سرية ترتبط بمخططات معقدة وأحداث غامضة في عالم القصة.",
+type:"منظمة سرية",
+members:["فيودور","نيكولاي","سيغما"]
+},
+
+{
+id:"special",
+name:"القسم الخاص للقدرات غير العادية",
+english:"Special Division for Unusual Powers",
+symbol:"SD",
+description:"قسم حكومي يختص بمتابعة القضايا والأفراد المرتبطين بالقدرات غير العادية.",
+type:"جهة حكومية",
+members:["أنغو"]
+}
+
+];
+
+
+/* =================================
+   CHARACTERS
+================================= */
+
+const characters = [
+
+{
+id:"dazai",
+name:"أوسامو دازاي",
+english:"Osamu Dazai",
+org:"ada",
+ability:"لم يعد بشراً",
+abilityEn:"No Longer Human",
+description:"قدرة تلغي قدرات الآخرين عند ملامستهم.",
+info:"شخصية ذكية وغامضة، تمتلك مهارة كبيرة في التخطيط والتحليل.",
+symbol:"D"
+},
+
+{
+id:"atsushi",
+name:"أتسوشي ناكاجيما",
+english:"Atsushi Nakajima",
+org:"ada",
+ability:"وحش تحت ضوء القمر",
+abilityEn:"Beast Beneath the Moonlight",
+description:"تمكّنه من التحول إلى نمر أبيض بقدرات جسدية خارقة.",
+info:"شاب انضم إلى وكالة التحري المسلح، ويخوض رحلة لاكتشاف قدراته.",
+symbol:"A"
+},
+
+{
+id:"kunikida",
+name:"دوبو كونيكيدا",
+english:"Doppo Kunikida",
+org:"ada",
+ability:"الشاعر",
+abilityEn:"The Matchless Poet",
+description:"يستطيع تحويل ما يكتبه في دفتره إلى أشياء حقيقية ضمن حدود قدرته.",
+info:"شخصية منظمة ودقيقة، تهتم بالمبادئ والتخطيط.",
+symbol:"K"
+},
+
+{
+id:"ranpo",
+name:"إيدوغاوا رانبو",
+english:"Edogawa Ranpo",
+org:"ada",
+ability:"لا يمتلك قدرة خارقة معروفة",
+abilityEn:"Ultra Deduction",
+description:"يمتلك مهارة استنتاج استثنائية تساعده على كشف الألغاز.",
+info:"محقق عبقري يتميز بسرعة التحليل والاستنتاج.",
+symbol:"R"
+},
+
+{
+id:"y osano",
+name:"أكiko يوسانو",
+english:"Akiko Yosano",
+org:"ada",
+ability:"لا تموتي",
+abilityEn:"Thou Shalt Not Die",
+description:"قدرة علاجية تساعد على شفاء الإصابات الخطيرة وفق شروط معينة.",
+info:"طبيبة وكالة التحري المسلح.",
+symbol:"Y"
+},
+
+{
+id:"kenji",
+name:"كينجي ميازاوا",
+english:"Kenji Miyazawa",
+org:"ada",
+ability:"لا تهزمها الأمطار",
+abilityEn:"Undefeated by the Rain",
+description:"تمنحه قدرة بدنية خارقة عندما يكون جائعاً.",
+info:"عضو متفائل وودود في وكالة التحري.",
+symbol:"M"
+},
+
+{
+id:"tanizaki",
+name:"جونيتشيرو تانـيزاكي",
+english:"Junichiro Tanizaki",
+org:"ada",
+ability:"ثلج خفيف",
+abilityEn:"Light Snow",
+description:"تسمح له بإنشاء أوهام بصرية.",
+info:"عضو في وكالة التحري المسلح.",
+symbol:"T"
+},
+
+{
+id:"fukuzawa",
+name:"يوكيتشي فوكوزاوا",
+english:"Yukichi Fukuzawa",
+org:"ada",
+ability:"كل الرجال متساوون",
+abilityEn:"All Men Are Equal",
+description:"تساعد قدرته أعضاء وكالته على التحكم بقدراتهم.",
+info:"رئيس وكالة التحري المسلح.",
+symbol:"F"
+},
+
+{
+id:"kyoka",
+name:"كيوكا إيزومي",
+english:"Kyoka Izumi",
+org:"ada",
+ability:"شيطان الثلج",
+abilityEn:"Demon Snow",
+description:"تستدعي كياناً مقاتلاً لتنفيذ الأوامر.",
+info:"فتاة تمتلك قدرة قوية، وتنضم لاحقاً إلى وكالة التحري.",
+symbol:"I"
+},
+
+{
+id:"chuuya",
+name:"تشويا ناكاهارا",
+english:"Chuya Nakahara",
+org:"mafia",
+ability:"على خطى السقوط",
+abilityEn:"Upon the Tainted Sorrow",
+description:"تسمح له بالتحكم بالجاذبية.",
+info:"أحد أبرز أعضاء مافيا الميناء، ويتميز بقدرات قتالية قوية.",
+symbol:"C"
+},
+
+{
+id:"akutagawa",
+name:"ريونوسكي أكوتاغاوا",
+english:"Ryunosuke Akutagawa",
+org:"mafia",
+ability:"راشومون",
+abilityEn:"Rashomon",
+description:"تتحول ملابسه إلى كيان مظلم يستطيع الهجوم والدفاع.",
+info:"عضو قوي في مافيا الميناء.",
+symbol:"A"
+},
+
+{
+id:"mori",
+name:"أوغاي موري",
+english:"Ougai Mori",
+org:"mafia",
+ability:"فيتا سيكشواليس",
+abilityEn:"Vita Sexualis",
+description:"قدرة تسمح له باستدعاء كيان اسمه إليز والتحكم به.",
+info:"زعيم مافيا الميناء.",
+symbol:"M"
+},
+
+{
+id:"higuchi",
+name:"إيتشيو هيغوتشي",
+english:"Ichiyo Higuchi",
+org:"mafia",
+ability:"غير معروفة",
+abilityEn:"Unknown",
+description:"لم يتم الكشف عن قدرة خارقة مؤكدة لها.",
+info:"عضوة في مافيا الميناء وتعمل مع أكوتاغاوا.",
+symbol:"H"
+},
+
+{
+id:"fitzgerald",
+name:"فرانسيس سكوت كي فيتزجيرالد",
+english:"Francis Scott Key Fitzgerald",
+org:"guild",
+ability:"الغراند فيتزجيرالد",
+abilityEn:"The Great Fitzgerald",
+description:"تزداد قوته الجسدية مقابل الأموال التي ينفقها.",
+info:"قائد النقابة.",
+symbol:"F"
+},
+
+{
+id:"lucy",
+name:"لوسي مود مونتغمري",
+english:"Lucy Maud Montgomery",
+org:"guild",
+ability:"آن ذات اللون الأحمر القاني",
+abilityEn:"Anne of Abyssal Red",
+description:"تنشئ عالماً خاصاً داخل فضاء قدرتها.",
+info:"عضوة سابقة في النقابة.",
+symbol:"L"
+},
+
+{
+id:"steinbeck",
+name:"جون ستاينبك",
+english:"John Steinbeck",
+org:"guild",
+ability:"عناقيد الغضب",
+abilityEn:"The Grapes of Wrath",
+description:"تسمح له القدرة باستخدام الكروم والنباتات عبر البذور.",
+info:"أحد أعضاء النقابة.",
+symbol:"S"
+},
+
+{
+id:"fukuchi",
+name:"فوكوتشي أوتشي",
+english:"Fukuchi Ouchi",
+org:"hunting",
+ability:"الأسد المرآتي",
+abilityEn:"Mirror Lion",
+description:"تمنح قدرته الأسلحة التي يستخدمها قوة أكبر.",
+info:"قائد كلاب الصيد.",
+symbol:"F"
+},
+
+{
+id:"jouno",
+name:"سايغيكي جونو",
+english:"Saigiku Jouno",
+org:"hunting",
+ability:"دموع لا تُحصى",
+abilityEn:"Priceless Tears",
+description:"تمكنه من تفكيك جسده إلى جزيئات دقيقة.",
+info:"عضو في كلاب الصيد يمتلك حواساً استثنائية.",
+symbol:"J"
+},
+
+{
+id:"teruko",
+name:"تيروکو أوكورا",
+english:"Teruko Okura",
+org:"hunting",
+ability:"غير محددة هنا",
+abilityEn:"Unknown",
+description:"تمتلك قدرة مرتبطة بتغيير العمر.",
+info:"نائبة قائد كلاب الصيد.",
+symbol:"T"
+},
+
+{
+id:"fyodor",
+name:"فيودور دوستويفسكي",
+english:"Fyodor Dostoevsky",
+org:"angels",
+ability:"الجريمة والعقاب",
+abilityEn:"Crime and Punishment",
+description:"قدرة خارقة ذات تفاصيل لم نشرحها هنا لتجنب الحرق.",
+info:"شخصية غامضة وذكية ترتبط بملائكة الانحطاط.",
+symbol:"F"
+},
+
+{
+id:"nikolai",
+name:"نيكولاي غوغول",
+english:"Nikolai Gogol",
+org:"angels",
+ability:"المعطف",
+abilityEn:"The Overcoat",
+description:"تسمح له القدرة باستخدام مساحة خاصة للانتقال وإخراج الأشياء.",
+info:"عضو في ملائكة الانحطاط.",
+symbol:"N"
+},
+
+{
+id:"sigma",
+name:"سيغما",
+english:"Sigma",
+org:"angels",
+ability:"غير مسماة بوضوح",
+abilityEn:"Unknown",
+description:"تسمح له القدرة بتبادل المعلومات مع الآخرين عند التلامس.",
+info:"شخصية ترتبط بأحداث ملائكة الانحطاط.",
+symbol:"S"
+},
+
+{
+id:"ango",
+name:"أنغو ساكاغوتشي",
+english:"Ango Sakaguchi",
+org:"special",
+ability:"خطايا الماضي",
+abilityEn:"Discourse on Decadence",
+description:"تمكنه من قراءة ذكريات الأشياء التي يلمسها.",
+info:"موظف حكومي مرتبط بالقسم الخاص للقدرات غير العادية.",
+symbol:"A"
+}
+
+];
+
+
+/* =================================
+   NAVIGATION
+================================= */
+
+let previousPage = "home";
+
+function navigate(page,button) {
+
+    if (!document.getElementById(page)) return;
+
+    const current = document.querySelector(".page.active");
+
+    if(current && current.id !== "details") {
+        previousPage = current.id;
+    }
+
+    document.querySelectorAll(".page").forEach(p=>{
+        p.classList.remove("active");
+    });
+
+    document.getElementById(page).classList.add("active");
+
+    document.querySelectorAll(".sidebar button").forEach(b=>{
+        b.classList.remove("active");
+    });
+
+    if(button) {
+        button.classList.add("active");
+    } else {
+        document.querySelectorAll(".sidebar button").forEach(b=>{
+            if(b.getAttribute("onclick")?.includes("'"+page+"'")) {
+                b.classList.add("active");
+            }
+        });
+    }
+
+    if(page === "favorites") renderFavorites();
+
+    window.scrollTo({top:0,behavior:"smooth"});
+}
+
+function goBack() {
+    navigate(previousPage);
+}
+
+
+/* =================================
+   HELPERS
+================================= */
+
+function getOrganization(id) {
+    return organizations.find(o=>o.id===id);
+}
+
+function getCharacter(id) {
+    return characters.find(c=>c.id===id);
+}
+
+function getFavorites() {
+    try {
+        return JSON.parse(localStorage.getItem("bsdFavorites")) || [];
+    } catch {
+        return [];
+    }
+}
+
+function saveFavorites(list) {
+    localStorage.setItem("bsdFavorites",JSON.stringify(list));
+}
+
+function isFavorite(type,id) {
+    return getFavorites().some(f=>f.type===type && f.id===id);
+}
+
+function toggleFavorite(type,id) {
+
+    let list=getFavorites();
+
+    const index=list.findIndex(f=>f.type===type && f.id===id);
+
+    if(index>=0) {
+        list.splice(index,1);
+    } else {
+        list.push({type,id});
+    }
+
+    saveFavorites(list);
+
+    renderFavorites();
+    renderOrganizations();
+    renderCharacters();
+    renderAbilities();
+}
+
+
+/* =================================
+   ORGANIZATIONS
+================================= */
+
+function renderOrganizations() {
+
+    const query=(document.getElementById("orgSearch")?.value || "").toLowerCase();
+
+    const filtered=organizations.filter(o=>
+        o.name.toLowerCase().includes(query) ||
+        o.english.toLowerCase().includes(query)
+    );
+
+    document.getElementById("organizationList").innerHTML =
+    filtered.map(o=>`
+
+        <div class="card">
+
+            <div class="card-symbol">${o.symbol}</div>
+
+            <h3>${o.name}</h3>
+
+            <div class="english">${o.english}</div>
+
+            <p>${o.description}</p>
+
+            <div class="card-actions">
+
+                <button class="small-btn"
+                onclick="openOrganization('${o.id}')">
+                فتح الملف
+                </button>
+
+                <button class="small-btn favorite-btn"
+                onclick="toggleFavorite('org','${o.id}')">
+                ${isFavorite("org",o.id)?"♥":"♡"}
+                </button>
+
+            </div>
+
+        </div>
+
+    `).join("") || `<div class="empty">لم يتم العثور على نتائج.</div>`;
+}
+
+
+/* =================================
+   CHARACTERS
+================================= */
+
+function renderCharacters() {
+
+    const query=(document.getElementById("charSearch")?.value || "").toLowerCase();
+
+    const filtered=characters.filter(c=>{
+        const org=getOrganization(c.org);
+
+        return (
+            c.name.toLowerCase().includes(query) ||
+            c.english.toLowerCase().includes(query) ||
+            c.ability.toLowerCase().includes(query) ||
+            c.abilityEn.toLowerCase().includes(query) ||
+            (org && org.name.toLowerCase().includes(query))
+        );
+    });
+
+    document.getElementById("characterList").innerHTML =
+    filtered.map(c=>`
+
+        <div class="card">
+
+            <div class="card-symbol">${c.symbol}</div>
+
+            <h3>${c.name}</h3>
+
+            <div class="english">${c.english}</div>
+
+            <p>${c.ability}</p>
+
+            <div class="card-actions">
+
+                <button class="small-btn"
+                onclick="openCharacter('${c.id}')">
+                ملف الشخصية
+                </button>
+
+                <button class="small-btn favorite-btn"
+                onclick="toggleFavorite('char','${c.id}')">
+                ${isFavorite("char",c.id)?"♥":"♡"}
+                </button>
+
+            </div>
+
+        </div>
+
+    `).join("") || `<div class="empty">لا توجد شخصية بهذا الاسم.</div>`;
+}
+
+
+/* =================================
+   ABILITIES
+================================= */
+
+function renderAbilities() {
+
+    const query=(document.getElementById("abilitySearch")?.value || "").toLowerCase();
+
+    const filtered=characters.filter(c=>
+        c.ability.toLowerCase().includes(query) ||
+        c.abilityEn.toLowerCase().includes(query) ||
+        c.name.toLowerCase().includes(query)
+    );
+
+    document.getElementById("abilityList").innerHTML =
+    filtered.map(c=>`
+
+        <div class="card">
+
+            <div class="card-symbol">✧</div>
+
+            <h3>${c.ability}</h3>
+
+            <div class="english">${c.abilityEn}</div>
+
+            <p>${c.description}</p>
+
+            <div class="card-actions">
+
+                <button class="small-btn"
+                onclick="openCharacter('${c.id}')">
+                صاحب القدرة
+                </button>
+
+            </div>
+
+        </div>
+
+    `).join("") || `<div class="empty">لم يتم العثور على قدرة.</div>`;
+}
+
+
+/* =================================
+   ORGANIZATION DETAILS
+================================= */
+
+function openOrganization(id) {
+
+    const o=getOrganization(id);
+
+    if(!o) return;
+
+    const members=characters.filter(c=>c.org===id);
+
+    previousPage="organizations";
+
+    showDetails(`
+
+        <div class="detail-box">
+
+            <div class="detail-symbol">${o.symbol}</div>
+
+            <h1>${o.name}</h1>
+
+            <p style="color:var(--blue);font-family:Orbitron;direction:ltr;text-align:right">
+                ${o.english}
+            </p>
+
+            <h2>ORGANIZATION INFORMATION</h2>
+
+            <p>${o.description}</p>
+
+            <div class="profile-data">
+
+                <div class="data-item">
+                    <span>نوع المنظمة</span>
+                    ${o.type}
+                </div>
+
+                <div class="data-item">
+                    <span>عدد الشخصيات المسجلة</span>
+                    ${members.length}
+                </div>
+
+                <div class="data-item">
+                    <span>رمز الملف</span>
+                    ${o.symbol}
+                </div>
+
+            </div>
+
+            <h2>REGISTERED MEMBERS</h2>
+
+            <div class="member-list">
+
+                ${members.map(c=>`
+                    <button onclick="openCharacter('${c.id}')">
+                        ${c.name}
+                    </button>
+                `).join("")}
+
+            </div>
+
+            <button class="primary-btn"
+            onclick="toggleFavorite('org','${o.id}')">
+                ${isFavorite("org",o.id)?"♥ إزالة من المفضلة":"♡ إضافة للمفضلة"}
+            </button>
+
+        </div>
+
+    `);
+}
+
+
+/* =================================
+   CHARACTER DETAILS
+================================= */
+
+function openCharacter(id) {
+
+    const c=getCharacter(id);
+
+    if(!c) return;
+
+    const org=getOrganization(c.org);
+
+    previousPage="characters";
+
+    showDetails(`
+
+        <div class="detail-box">
+
+            <div class="detail-symbol">${c.symbol}</div>
+
+            <h1>${c.name}</h1>
+
+            <p style="color:var(--blue);font-family:Orbitron;direction:ltr;text-align:right">
+                ${c.english}
+            </p>
+
+            <h2>CHARACTER INFORMATION</h2>
+
+            <p>${c.info}</p>
+
+            <div class="profile-data">
+
+                <div class="data-item">
+                    <span>ORGANIZATION / المنظمة</span>
+                    <button class="small-btn"
+                    onclick="openOrganization('${c.org}')">
+                    ${org ? org.name : "غير معروف"}
+                    </button>
+                </div>
+
+                <div class="data-item">
+                    <span>ABILITY / القدرة</span>
+                    ${c.ability}
+                </div>
+
+                <div class="data-item">
+                    <span>ABILITY NAME</span>
+                    ${c.abilityEn}
+                </div>
+
+            </div>
+
+            <h2>ABILITY DESCRIPTION</h2>
+
+            <p>${c.description}</p>
+
+            <button class="primary-btn"
+            onclick="toggleFavorite('char','${c.id}')">
+                ${isFavorite("char",c.id)?"♥ إزالة من المفضلة":"♡ إضافة للمفضلة"}
+            </button>
+
+        </div>
+
+    `);
+}
+
+
+/* =================================
+   DETAILS PAGE
+================================= */
+
+function showDetails(content) {
+
+    document.querySelectorAll(".page").forEach(p=>{
+        p.classList.remove("active");
+    });
+
+    document.getElementById("details").classList.add("active");
+
+    document.getElementById("detailContent").innerHTML=content;
+
+    window.scrollTo({top:0,behavior:"smooth"});
+}
+
+
+/* =================================
+   FAVORITES
+================================= */
+
+function renderFavorites() {
+
+    const list=getFavorites();
+
+    const html=list.map(f=>{
+
+        if(f.type==="org") {
+
+            const o=getOrganization(f.id);
+
+            if(!o) return "";
+
+            return `
+
+                <div class="card">
+
+                    <div class="card-symbol">${o.symbol}</div>
+
+                    <h3>${o.name}</h3>
+
+                    <div class="english">${o.english}</div>
+
+                    <div class="card-actions">
+
+                        <button class="small-btn"
+                        onclick="openOrganization('${o.id}')">
+                        فتح الملف
+                        </button>
+
+                        <button class="small-btn"
+                        onclick="toggleFavorite('org','${o.id}')">
+                        إزالة
+                        </button>
+
+                    </div>
+
+                </div>
+
+            `;
+        }
+
+        const c=getCharacter(f.id);
+
+        if(!c) return "";
+
+        return `
+
+            <div class="card">
+
+                <div class="card-symbol">${c.symbol}</div>
+
+                <h3>${c.name}</h3>
+
+                <div class="english">${c.english}</div>
+
+                <div class="card-actions">
+
+                    <button class="small-btn"
+                    onclick="openCharacter('${c.id}')">
+                    فتح الملف
+                    </button>
+
+                    <button class="small-btn"
+                    onclick="toggleFavorite('char','${c.id}')">
+                    إزالة
+                    </button>
+
+                </div>
+
+            </div>
+
+        `;
+
+    }).join("");
+
+    document.getElementById("favoriteList").innerHTML =
+    html || `<div class="empty">لا توجد ملفات محفوظة حتى الآن. ♡</div>`;
+}
+
+
+/* =================================
+   CLOCK
+================================= */
+
+function updateClock() {
+
+    const now=new Date();
+
+    document.getElementById("clock").textContent =
+    "SYSTEM ONLINE // "+now.toLocaleTimeString("en-US");
+
+}
+
+setInterval(updateClock,1000);
+
+updateClock();
+
+
+/* =================================
+   INITIALIZATION
+================================= */
+
+function initialize() {
+
+    document.getElementById("orgCount").textContent=organizations.length;
+
+    document.getElementById("charCount").textContent=characters.length;
+
+    document.getElementById("abilityCount").textContent=characters.length;
+
+    renderOrganizations();
+    renderCharacters();
+    renderAbilities();
+    renderFavorites();
+
+    setTimeout(()=>{
+        const loader=document.getElementById("loader");
+        loader.style.opacity="0";
+
+        setTimeout(()=>{
+            loader.style.display="none";
+        },600);
+
+    },1500);
+
+}
+
+initialize();
+
+</script>
+
+</body>
+</html>
